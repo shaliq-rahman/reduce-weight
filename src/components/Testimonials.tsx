@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import styles from "./Testimonials.module.css";
 
@@ -10,7 +11,7 @@ const testimonials = [
       "I lost 18 kg in 5 months without any extreme dieting. The doctor was patient and the team helped me through every side effect.",
     name: "Reshma K.",
     location: "Kochi",
-    initial: "R",
+    image: "/profile_1.png",
     color: "linear-gradient(135deg,#fca5a5,#f43f5e)",
     weight: "−18 kg",
   },
@@ -19,7 +20,7 @@ const testimonials = [
       "After years of trying everything, this was the first programme that actually worked for me. The structured 5-phase plan made the difference.",
     name: "Anil M.",
     location: "Trivandrum",
-    initial: "A",
+    image: "/profile_2.png",
     color: "linear-gradient(135deg,#bef264,#84cc16)",
     weight: "−24 kg",
   },
@@ -28,7 +29,7 @@ const testimonials = [
       "The convenience of doorstep delivery and weekly check-ins kept me on track. My HbA1c also dropped from 7.6 to 5.8.",
     name: "Sarath P.",
     location: "Kozhikode",
-    initial: "S",
+    image: "/profile_3.png",
     color: "linear-gradient(135deg,#6ee7b7,#10b981)",
     weight: "−15 kg",
   },
@@ -47,6 +48,16 @@ export default function Testimonials() {
         >
           <span className="section-eyebrow">Patient Stories</span>
           <h2>Real journeys, lasting change.</h2>
+          
+          <div className={styles.avatarGroupContainer}>
+            <div className={styles.avatarGroup}>
+              <Image src="/profile_1.png" alt="Reshma" width={40} height={40} className={styles.avatarImage} />
+              <Image src="/profile_2.png" alt="Anil" width={40} height={40} className={styles.avatarImage} />
+              <Image src="/profile_3.png" alt="Sarath" width={40} height={40} className={styles.avatarImage} />
+            </div>
+            <p className={styles.avatarText}>Join hundreds of successful patients</p>
+          </div>
+
           <p>
             Hear from patients who transformed their health with our
             physician-led programme.
@@ -79,13 +90,15 @@ export default function Testimonials() {
               <p className={styles.quote}>“{t.quote}”</p>
               <div className={styles.footer}>
                 <div className={styles.person}>
-                  <span
-                    className={styles.avatar}
-                    style={{ background: t.color }}
-                    aria-hidden
-                  >
-                    {t.initial}
-                  </span>
+                  <div className={styles.avatarWrap}>
+                    <Image 
+                      src={t.image} 
+                      alt={t.name} 
+                      width={48} 
+                      height={48} 
+                      className={styles.personImage} 
+                    />
+                  </div>
                   <div>
                     <strong>{t.name}</strong>
                     <span>{t.location}</span>

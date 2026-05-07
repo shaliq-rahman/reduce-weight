@@ -108,20 +108,22 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
         >
           <div className={styles.heroImageGlow} aria-hidden />
-          <motion.div
-            className={styles.heroImageContainer}
-            whileHover={{ y: -6 }}
-            transition={{ type: "spring", stiffness: 200 }}
-          >
-            <Image
-              src="/hero_image_real.png"
-              alt="Physician-led weight loss programme"
-              width={640}
-              height={640}
-              className={styles.heroImage}
-              priority
-            />
-          </motion.div>
+          <motion.div 
+          className={styles.heroImageContainer}
+          initial={{ opacity: 0, scale: 0.8, rotateY: 15, rotateX: 10 }}
+          animate={{ opacity: 1, scale: 1, rotateY: 0, rotateX: 0 }}
+          transition={{ duration: 1, delay: 0.3, type: "spring", stiffness: 50 }}
+          whileHover={{ scale: 1.05, rotateY: 5, rotateX: -5 }}
+        >
+          <Image 
+            src="/hero_image_athlete.png" 
+            alt="Medical Weight Loss Illustration" 
+            width={600} 
+            height={600} 
+            className={styles.heroImage}
+            priority
+          />
+        </motion.div>
 
           <motion.div
             className={`${styles.floatCard} ${styles.floatCardTop}`}
